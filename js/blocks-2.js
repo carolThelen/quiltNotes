@@ -1,4 +1,4 @@
-// Generated from blocks2-paperpiecing.csv v=1
+// Generated from blocks2-paperpiecing.csv v=2
 window.BLOCKS = window.BLOCKS || {};
 BLOCKS["2"] = BLOCKS["2"] || [];
 
@@ -11,8 +11,8 @@ BLOCKS["2"].push(
     image: "30009-Tilted-Charms.png",
     imageAlt: "Tilted Charms Free Quilt Block Pattern and Cutting  Guide",
     description: null,
-    diagram: "30009-Diagram.png",
-    diagramAlt: "Tilted CharmsFree Quilt Block Pattern Cutting and Piecing Diagram",
+    diagram: "30009-Tilted-Charms-Diagram.JPG",
+    diagramAlt: "Tilted Charms Free Quilt Block Pattern Cutting and Piecing Diagram",
     piecing: null,
     instructions: "https://drive.google.com/file/d/17A2yLktUKwzbMYbxn0mcWP7U9qn9v5hS/view?usp=sharing",
     eq8: "https://drive.google.com/file/d/1u2Pmfep8TOSs77AzOOOJ4rNkc28fKrpU/view?usp=sharing",
@@ -134,9 +134,9 @@ BLOCKS["2"].push(
     video: "https://youtu.be/TnAcysXgOx8",
     videoAlt: "Video Tutorial for paper piecing the Chicago Geese 6\" Finished paper pieced quilt block",
     qImage: "41115-quilt.JPG",
-    qImageAlt: "Chicago Geese Quilt Block Free Foundation Papers\tFoundation papers and fabric requirements for Chicago Geese quilt Block",
+    qImageAlt: "Chicago Geese Quilt Block sample quilt layout",
     qImage2: "41115-quilt2.JPG",
-    qImage2Alt: "Chicago Geese Quilt Block Free Foundation Papers\tFoundation papers and fabric requirements for Chicago Geese quilt Block",
+    qImage2Alt: "Chicago Geese Quilt Block sample quilt layout",
     BOTD_number: null,
     quarter: null,
   },
