@@ -1,4 +1,4 @@
-// Generated from blocks2-paperpiecing.csv v=2
+// Generated from blocks2-paperpiecing.csv v=3
 window.BLOCKS = window.BLOCKS || {};
 BLOCKS["2"] = BLOCKS["2"] || [];
 
@@ -126,11 +126,11 @@ BLOCKS["2"].push(
     image: "41115-block.JPG",
     imageAlt: "Chicago Geese Free Quilt Block Pattern and Cutting Guide",
     description: "<p>If you prefer the pieced version, find the Chicago Geese 12\" Finished calculator <a href=\"https://quilt-notes.blogspot.com/p/41115-chicago-geese.html\" target=\"_blank\">HERE</a>.</p>",
-    diagram: "41115-block.JPG",
+    diagram: "41115-diagram.JPG",
     diagramAlt: "Chicago Geese Quilt Block for Foundation Paper Piecing",
     piecing: null,
     instructions: "https://drive.google.com/file/d/105BoVzOZiRjVPdxiT-p9yA29cIZ1lTIO/view?usp=sharing",
-    eq8: "https://drive.google.com/file/d/105BoVzOZiRjVPdxiT-p9yA29cIZ1lTIO/view?usp=sharing",
+    eq8: "https://drive.google.com/file/d/1UdIpUpigImSZgB9NGVfzxbm5YmtTgczL/view?usp=sharing",
     video: "https://youtu.be/TnAcysXgOx8",
     videoAlt: "Video Tutorial for paper piecing the Chicago Geese 6\" Finished paper pieced quilt block",
     qImage: "41115-quilt.JPG",
@@ -142,3 +142,4 @@ BLOCKS["2"].push(
   },
 
 );
+
