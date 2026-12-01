@@ -5,7 +5,7 @@ BLOCKS["2"] = BLOCKS["2"] || [];
 BLOCKS["2"].push(
   {
     number: 30009,
-    url: "https://quilt-notes.blogspot.com/p/30009-Tilted-Charms.html",
+    url: "https://quilt-notes.blogspot.com/p/30009-tilted-charms.html",
     blkName: "Tilted Charms 12\" Finished",
     galleryName: "Tilted Charms",
     image: "30009-Tilted-Charms.png",
@@ -28,7 +28,7 @@ BLOCKS["2"].push(
   
   {
     number: 30803,
-    url: "https://quilt-notes.blogspot.com/p/30803-Pointed.html",
+    url: "https://quilt-notes.blogspot.com/p/30803-pointed.html",
     blkName: "Pointed 12\" Finished",
     galleryName: "Pointed",
     image: "30803-block.JPG",
@@ -51,7 +51,7 @@ BLOCKS["2"].push(
   
   {
     number: 30807,
-    url: "https://quilt-notes.blogspot.com/p/30807-Bee-Line.html",
+    url: "https://quilt-notes.blogspot.com/p/30807-bee-line.html",
     blkName: "Bee Line 12\" Finished",
     galleryName: "Bee Line",
     image: "30807-block.JPG",
@@ -74,7 +74,7 @@ BLOCKS["2"].push(
   
   {
     number: 30808,
-    url: "https://quilt-notes.blogspot.com/p/30808-Kaleidoscope.html",
+    url: "https://quilt-notes.blogspot.com/p/30808-kaleidoscope.html",
     blkName: "Kaleidoscope 12\" Finished",
     galleryName: "Kaleidoscope",
     image: "30808-block.JPG",
@@ -97,7 +97,7 @@ BLOCKS["2"].push(
   
   {
     number: 30819,
-    url: "https://quilt-notes.blogspot.com/p/30819-Bright-Star.html",
+    url: "https://quilt-notes.blogspot.com/p/30819-bright-star_01832290821.html",
     blkName: "Bright Star 6\" Finished",
     galleryName: "Bright Star",
     image: "30819-block.JPG",
@@ -120,7 +120,7 @@ BLOCKS["2"].push(
   
   {
     number: 71115,
-    url: "https://quilt-notes.blogspot.com/p/71115-Chicago-Geese.html",
+    url: "https://quilt-notes.blogspot.com/p/71115-chicago-geese.html",
     blkName: "Chicago Geese 6\" Finished",
     galleryName: "Chicago Geese",
     image: "41115-block.JPG",
