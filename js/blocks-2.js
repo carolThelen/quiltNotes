@@ -61,7 +61,7 @@ BLOCKS["2"].push(
     diagramAlt: "Bee Line Free Quilt Block Cutting and Piecing Diagram",
     piecing: null,
     instructions: "https://drive.google.com/file/d/13MBNofQMm61lVNGG93Eoih_-B3t4Genf/view?usp=sharing",
-    eq8: null,
+    eq8: "https://drive.google.com/file/d/13MBNofQMm61lVNGG93Eoih_-B3t4Genf/view?usp=sharing",
     video: "https://youtu.be/w2K0EpZ3pas",
     videoAlt: "Video Tutorial for paper piecing the Bee Line 12\" Finished paper pieced quilt block",
     qImage: "30807-quilt.JPG",
