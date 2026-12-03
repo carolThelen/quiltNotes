@@ -129,7 +129,7 @@ BLOCKS["2x2"].push(
     diagram: "30123-diagram.JPG",
     diagramAlt: "0123-Spools.pdf",
     piecing: null,
-    instructions: "https://drive.google.com/file/d/1fKnpsXN-ECO_OX04TPUWOdc9feQRwSsv/view?usp=sharing",
+    instructions: "https://drive.google.com/file/d/1Z-iD0qVwxv6n6ppSAMACDACl_dkvc8m-/view?usp=sharing",
     eq8: "https://drive.google.com/file/d/1fKnpsXN-ECO_OX04TPUWOdc9feQRwSsv/view?usp=sharing",
     video: "https://youtu.be/43a2BNaPJxA",
     videoAlt: "Video tutorial showing how to piece Spools, 12\" Finished quilt block",
