@@ -106,7 +106,7 @@ BLOCKS["2x2"].push(
     diagram: "30108-block.JPG",
     diagramAlt: "0108-Crossed-Canoes.pdf",
     piecing: null,
-    instructions: "https://drive.google.com/file/d/1Nqwo0IpEgM_uOD9KaYJeqMqNzsPE8CUd/view?usp=sharing",
+    instructions: "https://drive.google.com/file/d/1dyf7st3RugTZarpDBZtMOgk2nLIB1_tI/view?usp=sharing",
     eq8: "https://drive.google.com/file/d/1Nqwo0IpEgM_uOD9KaYJeqMqNzsPE8CUd/view?usp=sharing",
     video: "https://youtu.be/fFhlF8zxBUw",
     videoAlt: "Video Tutorial showing how to piece the Crossed Canoe quilt bkock",
