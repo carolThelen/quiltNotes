@@ -152,7 +152,7 @@ BLOCKS["2x2"].push(
     diagram: "30209-diagram.JPG",
     diagramAlt: "H-Squares Free Quilt Block Pattern Cutting and Piecing Diagram",
     piecing: null,
-    instructions: "https://drive.google.com/file/d/1svrCAr7FjnmHsEID6Wkc2sRdNXrzCcfE/view?usp=sharing",
+    instructions: "https://drive.google.com/file/d/1P04sHUjkq_e-6I9Yx0eTLDg3p49fYB52/view?usp=sharing",
     eq8: "https://drive.google.com/file/d/1svrCAr7FjnmHsEID6Wkc2sRdNXrzCcfE/view?usp=sharing",
     video: "https://www.youtube.com/watch?v=JevhoxfY3hM",
     videoAlt: "Video tutorial showing how to piece H Squares quilt block",
