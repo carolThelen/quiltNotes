@@ -377,15 +377,21 @@ html += Q.renderQuiltImages(
     );
   };
 
-  Q.renderAllResultsExtras = function (block, options) {
-    options = options || {};
-    let html = Q.renderPiecing(block, options.piecing || {});
+ Q.renderAllResultsExtras =
+  function (
+    block,
+    options
+  ) {
 
-    if (options.includeQuiltImages !== false) {
-      html += Q.renderQuiltImages(block, options.quiltImages || {});
-    }
+    options =
+      options || {};
 
-    return html;
+
+    return Q.renderPiecing(
+      block,
+      options.piecing || {}
+    );
+
   };
 
   Q.getSizeOptions = function () {
