@@ -1,4 +1,4 @@
-/* QuiltNotes shared unit calculators and renderers v=2 */
+/* QuiltNotes shared unit calculators and renderers v=3 */
 (function (global) {
   "use strict";
 
@@ -375,6 +375,107 @@
       '<p><b>AccuQuilt Dies - Square</b></p>' + renderDies(u.square.dies) +
       '<p><b>AccuQuilt Dies - HST</b></p>' + renderDies(u.hst.dies);
   };
+
+  /* Add this block inside quilt-units.js before Q.calculateAndRender. */
+
+Q.fourPatch = function (options) {
+  options = options || {};
+
+  const quantity = n(options.quantity, "quantity");
+  const squareSize = n(options.squareSize, "squareSize");
+  const finishedSize = n(options.finishedSize, "finishedSize");
+  const numSquares = quantity * 2;
+  const cutSize = squareSize + 0.5;
+  const calcSize = squareSize + 1;
+  const fourPatchFabric = fabric(
+    numSquares,
+    calcSize,
+    calcSize
+  );
+
+  return {
+    type: "fourPatch",
+    quantity: quantity,
+    squareSize: squareSize,
+    finishedSize: finishedSize,
+    unit: text(options.unit, ""),
+    lightFabric: text(options.lightFabric, "Background"),
+    darkFabric: text(options.darkFabric, "Dark"),
+    numSquares: numSquares,
+    cutSize: cutSize,
+    fabric: fourPatchFabric,
+    stripDies: findDies(123, squareSize),
+    squareDies: findDies(101, squareSize)
+  };
+};
+
+Q.renderFourPatch = function (u) {
+  return (
+    '<p class="w3-center"><b>Unit ' +
+    escapeHtml(u.unit) +
+    ' - Four Patch Unit - ' +
+    u.quantity +
+    ' @ ' +
+    formatSize(u.finishedSize) +
+    '&quot; Finished</b></p>' +
+
+    '<p><b>' +
+    escapeHtml(u.lightFabric) +
+    ' Fabric:</b><br>' +
+    u.fabric.inches +
+    ' inches or ' +
+    u.fabric.yards +
+    ' yards.</p>' +
+
+    '<ol><li>Cut ' +
+    u.fabric.strips +
+    ' ' +
+    plural(u.fabric.strips, "strip", "strips") +
+    ' @ ' +
+    formatSize(u.cutSize) +
+    '&quot; x WOF.</li>' +
+    '<li>Sub cut ' +
+    u.numSquares +
+    ' squares.</li></ol>' +
+
+    '<p><b>' +
+    escapeHtml(u.darkFabric) +
+    ' Fabric:</b> Same as ' +
+    escapeHtml(u.lightFabric) +
+    ' Fabric.</p>' +
+
+    '<p>Use strip piecing to piece the Four Patch Units. ' +
+    'Watch the following video tutorials:</p>' +
+
+    '<ol>' +
+    '<li><a href="https://youtu.be/0AQGe63M10U" ' +
+    'target="_blank" rel="noopener noreferrer">' +
+    '<mark>STRIP PIECING BASICS</mark></a></li>' +
+    '<li><a href="https://youtu.be/dz6x0rliCC0" ' +
+    'target="_blank" rel="noopener noreferrer">' +
+    '<mark>STRIP PIECING THE FOUR PATCH</mark></a></li>' +
+    '</ol>' +
+
+    '<p><b>Rotary Cutting Tools</b><br>' +
+    '<a href="' +
+    ROTARY_RULER_URL +
+    '" target="_blank" rel="noopener noreferrer">' +
+    'Creative Grids Stripology Ruler</a></p>' +
+
+    '<p><b>AccuQuilt Strip Cutter Dies</b></p>' +
+    renderDies(
+      u.stripDies,
+      "No strip cutter dies found."
+    ) +
+
+    '<p><b>AccuQuilt Square Dies</b></p>' +
+    renderDies(
+      u.squareDies,
+      "No square dies found."
+    )
+  );
+};
+
 
   Q.calculateAndRender = function (kind, options) {
     const map = {
