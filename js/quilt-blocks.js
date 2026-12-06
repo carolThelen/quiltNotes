@@ -255,6 +255,33 @@
       { imageBase: options.imageBase, width: options.imageWidth || "40%" }
     );
 
+/*
+ * =====================================
+ * SAMPLE QUILT IMAGES
+ * =====================================
+ *
+ * qImage is displayed when available.
+ *
+ * qImage2 is also displayed when
+ * available.
+ */
+
+html += Q.renderQuiltImages(
+  block,
+  {
+    imageBase:
+      options.imageBase,
+
+    imageWidth:
+      options.quiltImageWidth ||
+      "60%",
+
+    showHeading:
+      false
+  }
+);
+
+
     if (hasValue(block.description)) {
       html += '<div class="w3-container block-description">' + block.description + "</div>";
     }
