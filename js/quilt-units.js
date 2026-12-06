@@ -1,25 +1,29 @@
-/* QuiltNotes shared unit calculators and renderers v=1 */
+/* QuiltNotes shared unit calculators and renderers v=2 */
 (function (global) {
   "use strict";
 
   const Q = global.QuiltNotesUnits = global.QuiltNotesUnits || {};
   const ROTARY_RULER_URL = "https://shrsl.com/3n5ce";
   const HST_VIDEO_URL = "https://youtu.be/g5A9JZ4_Ux0";
+  const TRI_RECS_RULER_URL = "https://shrsl.com/4k6t5";
 
   const FLYING_GEESE_SIZES = {
-    "0.5": [1.375, 2.25, '1/2" x 1"'],
-    "1": [1.875, 3.25, '1" x 2"'],
-    "1.25": [2.125, 3.75, '1-1/4" x 2-1/2"'],
-    "1.5": [2.375, 4.25, '1-1/2" x 3"'],
-    "2": [2.875, 5.25, '2" x 4"'],
-    "2.25": [3.125, 5.75, '2-1/4" x 4-1/2"'],
-    "2.5": [3.375, 6.25, '2-1/2" x 5"'],
-    "3": [3.875, 7.25, '3" x 6"'],
-    "3.5": [4.375, 8.25, '3-1/2" x 7"'],
-    "4": [4.875, 7.25, '4" x 8"'],
-    "4.5": [5.375, 10.25, '4-1/2" x 9"'],
-    "5": [5.875, 11.25, '5" x 10"'],
+    "0.5": [1.375, 2.25, '1/2" x 1"'], "1": [1.875, 3.25, '1" x 2"'],
+    "1.25": [2.125, 3.75, '1-1/4" x 2-1/2"'], "1.5": [2.375, 4.25, '1-1/2" x 3"'],
+    "2": [2.875, 5.25, '2" x 4"'], "2.25": [3.125, 5.75, '2-1/4" x 4-1/2"'],
+    "2.5": [3.375, 6.25, '2-1/2" x 5"'], "3": [3.875, 7.25, '3" x 6"'],
+    "3.5": [4.375, 8.25, '3-1/2" x 7"'], "4": [4.875, 7.25, '4" x 8"'],
+    "4.5": [5.375, 10.25, '4-1/2" x 9"'], "5": [5.875, 11.25, '5" x 10"'],
     "6": [6.875, 13.25, '6" x 12"']
+  };
+
+  const TRIANGLE_IN_SQUARE_SIZES = {
+    "1": [1.5, '1-1/2"', 25, 22, 2], "1.5": [2, '2"', 25, 22, 2],
+    "2": [2.5, '2-1/2"', 20, 16, 3], "2.5": [3, '3"', 20, 16, 3],
+    "3": [3.5, '3-1/2"', 16, 14, 4], "3.5": [4, '4"', 16, 14, 4],
+    "4": [4.5, '4-1/2"', 13, 12, 5], "4.5": [5, '5"', 13, 12, 5],
+    "5": [5.5, '5-1/2"', 10, 10, 6], "5.5": [6, '6"', 10, 10, 6],
+    "6": [6.5, '6-1/2"', 9, 8, 7]
   };
 
   const SQUARE_ON_POINT_SIZES = {
@@ -35,23 +39,33 @@
     "11": [8.5, 6.75, 0, 0, 0], "12": [9.25, 7.25, 0, 0, 0]
   };
 
-  const HRT_DIES = { "2": 55242, "2.5": 55583, "3": 55752, "4": 55754, "4.5": 55756, "5": 55821, "6": 55817, "8": 55662 };
+  const HRT_DIES = {
+    "2": 55242, "2.5": 55583, "3": 55752, "4": 55754,
+    "4.5": 55756, "5": 55821, "6": 55817, "8": 55662
+  };
 
   function n(value, name) {
     const result = Number(value);
-    if (!Number.isFinite(result) || result <= 0) throw new Error(name + " must be a positive number.");
+    if (!Number.isFinite(result) || result <= 0) {
+      throw new Error(name + " must be a positive number.");
+    }
     return result;
   }
 
   function text(value, fallback) {
-    return value === null || value === undefined || String(value).trim() === "" ? fallback : String(value);
+    return value === null || value === undefined || String(value).trim() === ""
+      ? fallback : String(value);
   }
 
   function round2(value) { return Math.round((Number(value) + Number.EPSILON) * 100) / 100; }
   function nearlyEqual(a, b) { return Math.abs(Number(a) - Number(b)) < 0.000001; }
   function formatSize(value) { return parseFloat(Number(value).toFixed(3)).toString(); }
   function plural(number, singular, pluralForm) { return Number(number) === 1 ? singular : pluralForm; }
-  function escapeHtml(value) { return String(value === null || value === undefined ? "" : value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;"); }
+  function escapeHtml(value) {
+    return String(value === null || value === undefined ? "" : value)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+  }
 
   function fabric(numNeeded, width, length, usableWidth) {
     const strips = Math.ceil((n(numNeeded, "quantity") * n(width, "width")) / (usableWidth || 42));
@@ -64,7 +78,9 @@
   function findDies(shape, size) {
     const list = getAccuQuilt()[shape];
     if (!Array.isArray(list)) return [];
-    return list.filter(function (die) { return nearlyEqual(Number(die.size), Number(size)); });
+    return list.filter(function (die) {
+      return die && nearlyEqual(Number(die.size), Number(size));
+    });
   }
 
   function findDieByNumber(number) {
@@ -72,16 +88,23 @@
     const found = [];
     Object.keys(aq).forEach(function (key) {
       if (!Array.isArray(aq[key])) return;
-      aq[key].forEach(function (die) { if (Number(die.number) === Number(number)) found.push(die); });
+      aq[key].forEach(function (die) {
+        if (die && Number(die.number) === Number(number)) found.push(die);
+      });
     });
     return found;
   }
 
   function renderDies(dies, noResultsMessage) {
-    if (!Array.isArray(dies) || dies.length === 0) return "<p>" + escapeHtml(noResultsMessage || "No dies found for this size.") + "</p>";
+    if (!Array.isArray(dies) || dies.length === 0) {
+      return "<p>" + escapeHtml(noResultsMessage || "No dies found for this size.") + "</p>";
+    }
     const links = dies.map(function (die) {
-      if (!die || !die.url) return "";
-      return '<a href="' + escapeHtml(die.url) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(die.number) + " - " + escapeHtml(die.name) + "</a><br>";
+      if (!die) return "";
+      const label = escapeHtml(die.number) + " - " + escapeHtml(die.name || "AccuQuilt Die");
+      return die.url
+        ? '<a href="' + escapeHtml(die.url) + '" target="_blank" rel="noopener noreferrer">' + label + "</a><br>"
+        : label + "<br>";
     }).join("");
     return links ? "<p>" + links + "</p>" : "<p>" + escapeHtml(noResultsMessage || "No dies found for this size.") + "</p>";
   }
@@ -90,9 +113,13 @@
     options = options || {};
     const quantity = n(options.quantity, "quantity");
     const finishedSize = n(options.finishedSize, "finishedSize");
-    return { type: "square", quantity: quantity, finishedSize: finishedSize, cutSize: finishedSize + 0.5,
-      patch: text(options.patch, ""), fabricName: text(options.fabric, "Fabric"),
-      fabric: fabric(quantity, finishedSize + 1, finishedSize + 1), dies: findDies(101, finishedSize) };
+    return {
+      type: "square", quantity: quantity, finishedSize: finishedSize,
+      cutSize: finishedSize + 0.5, patch: text(options.patch, ""),
+      fabricName: text(options.fabric, "Fabric"),
+      fabric: fabric(quantity, finishedSize + 1, finishedSize + 1),
+      dies: findDies(101, finishedSize)
+    };
   };
 
   Q.renderSquare = function (u) {
@@ -108,11 +135,14 @@
     const quantity = n(options.quantity, "quantity");
     const finishedWidth = n(options.finishedWidth, "finishedWidth");
     const finishedLength = n(options.finishedLength, "finishedLength");
-    return { type: "rectangle", quantity: quantity, finishedWidth: finishedWidth, finishedLength: finishedLength,
-      cutWidth: finishedWidth + 0.5, cutLength: finishedLength + 0.5,
-      patch: text(options.patch, ""), fabricName: text(options.fabric, "Fabric"),
+    return {
+      type: "rectangle", quantity: quantity, finishedWidth: finishedWidth,
+      finishedLength: finishedLength, cutWidth: finishedWidth + 0.5,
+      cutLength: finishedLength + 0.5, patch: text(options.patch, ""),
+      fabricName: text(options.fabric, "Fabric"),
       fabric: fabric(quantity, finishedWidth + 0.75, finishedLength + 0.75),
-      dies: nearlyEqual(finishedLength, finishedWidth * 2) ? findDies(102, finishedWidth) : [] };
+      dies: nearlyEqual(finishedLength, finishedWidth * 2) ? findDies(102, finishedWidth) : []
+    };
   };
 
   Q.renderRectangle = function (u) {
@@ -131,10 +161,13 @@
     const calcSize = finishedSize + 1.25;
     const strips = Math.ceil((numSquares * calcSize) / 40);
     const inches = Math.ceil(strips * calcSize);
-    return { type: "halfSquareTriangle", quantity: quantity, numSquares: numSquares, finishedSize: finishedSize,
-      cutSize: finishedSize + 0.875, strips: strips, inches: inches, yards: round2(inches / 36),
-      unit: text(options.unit, ""), lightFabric: text(options.lightFabric, "Light"), darkFabric: text(options.darkFabric, "Dark"),
-      dies: findDies(103, finishedSize) };
+    return {
+      type: "halfSquareTriangle", quantity: quantity, numSquares: numSquares,
+      finishedSize: finishedSize, cutSize: finishedSize + 0.875,
+      strips: strips, inches: inches, yards: round2(inches / 36),
+      unit: text(options.unit, ""), lightFabric: text(options.lightFabric, "Light"),
+      darkFabric: text(options.darkFabric, "Dark"), dies: findDies(103, finishedSize)
+    };
   };
 
   Q.renderHalfSquareTriangle = function (u) {
@@ -154,9 +187,13 @@
     const calcSize = finishedSize + 1.25;
     const strips = Math.ceil((numSquares * calcSize) / 40);
     const inches = Math.ceil(strips * calcSize);
-    return { type: "hstPatches", quantity: quantity, numSquares: numSquares, finishedSize: finishedSize,
-      cutSize: finishedSize + 0.875, strips: strips, inches: inches, yards: round2(inches / 36),
-      patch: text(options.patch, ""), fabricName: text(options.fabric, "Fabric"), dies: findDies(103, finishedSize) };
+    return {
+      type: "hstPatches", quantity: quantity, numSquares: numSquares,
+      finishedSize: finishedSize, cutSize: finishedSize + 0.875,
+      strips: strips, inches: inches, yards: round2(inches / 36),
+      patch: text(options.patch, ""), fabricName: text(options.fabric, "Fabric"),
+      dies: findDies(103, finishedSize)
+    };
   };
 
   Q.renderHstPatches = function (u) {
@@ -175,10 +212,14 @@
     const finishedLength = n(options.finishedLength, "finishedLength");
     const rotaryStrip = finishedLength + 0.5;
     const accuStrip = finishedLength + 1;
-    return { type: "halfRectangleTriangle", quantity: quantity, finishedWidth: finishedWidth, finishedLength: finishedLength,
+    const dieNumber = HRT_DIES[String(finishedLength)] || null;
+    return {
+      type: "halfRectangleTriangle", quantity: quantity,
+      finishedWidth: finishedWidth, finishedLength: finishedLength,
       unit: text(options.unit, ""), rotaryStrip: rotaryStrip, accuStrip: accuStrip,
-      fabric: fabric(quantity, finishedWidth, accuStrip), dieNumber: HRT_DIES[String(finishedLength)] || null,
-      dies: HRT_DIES[String(finishedLength)] ? findDieByNumber(HRT_DIES[String(finishedLength)]) : [] };
+      fabric: fabric(quantity, finishedWidth, accuStrip), dieNumber: dieNumber,
+      dies: dieNumber ? findDieByNumber(dieNumber) : []
+    };
   };
 
   Q.renderHalfRectangleTriangle = function (u) {
@@ -206,10 +247,13 @@
     const geeseStrips = Math.ceil((geeseSquares * geeseCalc) / 40);
     const skyInches = Math.ceil(skyStrips * skyCalc);
     const geeseInches = Math.ceil(geeseStrips * geeseCalc);
-    return { type: "flyingGeese", valid: true, unit: text(options.unit, ""), quantity: quantity,
-      finishedWidth: finishedWidth, finishedLength: finishedLength, finishedLabel: settings[2],
+    return {
+      type: "flyingGeese", valid: true, unit: text(options.unit, ""),
+      quantity: quantity, finishedWidth: finishedWidth,
+      finishedLength: finishedLength, finishedLabel: settings[2],
       sky: { cutSize: settings[0], squares: skySquares, patches: quantity * 2, strips: skyStrips, inches: skyInches, yards: round2(skyInches / 36), dies: findDies(103, finishedWidth) },
-      geese: { cutSize: settings[1], squares: geeseSquares, patches: quantity, strips: geeseStrips, inches: geeseInches, yards: round2(geeseInches / 36), dies: findDies(104, finishedLength) } };
+      geese: { cutSize: settings[1], squares: geeseSquares, patches: quantity, strips: geeseStrips, inches: geeseInches, yards: round2(geeseInches / 36), dies: findDies(104, finishedLength) }
+    };
   };
 
   Q.renderFlyingGeese = function (u) {
@@ -220,6 +264,73 @@
       '<p><b>Geese Fabric:</b> ' + u.geese.inches + ' inches or ' + u.geese.yards + ' yards.</p><ol><li>Cut ' + u.geese.strips + ' strips @ ' + formatSize(u.geese.cutSize) + '&quot; x WOF.</li><li>Sub cut ' + u.geese.squares + ' squares for FG 4 at a time.</li><li>Total Geese Patches - ' + u.geese.patches + '</li></ol>' +
       '<p><b>AccuQuilt Dies - Sky Patches</b></p>' + renderDies(u.sky.dies) +
       '<p><b>AccuQuilt Dies - Geese Patches</b></p>' + renderDies(u.geese.dies);
+  };
+
+  Q.triangleInSquare = function (options) {
+    options = options || {};
+    const quantity = n(options.quantity, "quantity");
+    const finishedSize = n(options.finishedSize, "finishedSize");
+    const settings = TRIANGLE_IN_SQUARE_SIZES[String(finishedSize)];
+    if (!settings) {
+      return { type: "triangleInSquare", valid: false, message: "Triangle in Square finished size must be from 1 to 6 inches in half-inch increments." };
+    }
+    const length = settings[0];
+    const mark = settings[1];
+    const centerStrips = Math.ceil(quantity / settings[2]);
+    const sideStrips = Math.ceil(quantity / settings[3]);
+    const centerInches = Math.ceil(centerStrips * settings[4]);
+    const sideInches = Math.ceil(sideStrips * settings[4]);
+    return {
+      type: "triangleInSquare", valid: true, quantity: quantity,
+      finishedSize: finishedSize, unit: text(options.unit, ""),
+      centerFabric: text(options.centerFabric, "Triangle Centers"),
+      sideFabric: text(options.sideFabric, "Triangle Sides"),
+      stripWidth: length, rulerMark: mark,
+      centers: { strips: centerStrips, inches: centerInches, yards: round2(centerInches / 36) },
+      sides: { strips: sideStrips, inches: sideInches, yards: round2(sideInches / 36) },
+      dies: findDies(106, finishedSize)
+    };
+  };
+
+  Q.renderTriangleInSquare = function (u) {
+    if (!u.valid) return "<p>" + escapeHtml(u.message) + "</p>";
+    return '<p class="w3-center"><b>Unit ' + escapeHtml(u.unit) + ' - Triangle in Square Unit - ' + u.quantity + ' @ ' + formatSize(u.finishedSize) + '&quot; Finished</b></p>' +
+      '<p><b>' + escapeHtml(u.centerFabric) + '</b><br><b>Fabric:</b> ' + u.centers.inches + ' inches or ' + u.centers.yards + ' yards.</p>' +
+      '<ol><li>Cut ' + u.centers.strips + ' ' + plural(u.centers.strips, "strip", "strips") + ' @ ' + formatSize(u.stripWidth) + '&quot; x WOF.</li><li>Use the Tri Tool ' + escapeHtml(u.rulerMark) + ' mark to cut ' + u.quantity + ' triangles.</li></ol>' +
+      '<p><b>' + escapeHtml(u.sideFabric) + '</b><br><b>Fabric:</b> ' + u.sides.inches + ' inches or ' + u.sides.yards + ' yards.</p>' +
+      '<ol><li>Fold fabric right sides together.</li><li>Cut ' + u.sides.strips + ' ' + plural(u.sides.strips, "strip", "strips") + ' @ ' + formatSize(u.stripWidth) + '&quot; x WOF.</li><li>Use the Recs Tool ' + escapeHtml(u.rulerMark) + ' mark to cut ' + u.quantity + ' left-right pairs of side triangles.</li></ol>' +
+      '<p><b>Rotary Cutting Tools</b><br><a href="' + TRI_RECS_RULER_URL + '" target="_blank" rel="noopener noreferrer">EZ Quilting Tri Recs Ruler Set</a><br><a href="' + ROTARY_RULER_URL + '" target="_blank" rel="noopener noreferrer">Creative Grids Stripology Ruler</a></p>' +
+      '<p><b>AccuQuilt Dies</b></p>' + renderDies(u.dies, "No dies found.");
+  };
+
+  Q.hourglass = function (options) {
+    options = options || {};
+    const quantity = n(options.quantity, "quantity");
+    const finishedSize = n(options.finishedSize, "finishedSize");
+    const cutSize = finishedSize + 1.25;
+    const calcSize = finishedSize + 1.5;
+    const numPatches = quantity * 2;
+    const numSquares = Math.ceil(quantity * 2);
+    const strips = Math.ceil((numSquares * calcSize) / 40);
+    const inches = Math.ceil(strips * calcSize);
+    return {
+      type: "hourglass", quantity: quantity, finishedSize: finishedSize,
+      unit: text(options.unit, ""), backgroundFabric: text(options.backgroundFabric, "Background"),
+      accentFabric: text(options.accentFabric, "Accent"), cutSize: cutSize,
+      numPatches: numPatches, numSquares: numSquares, strips: strips,
+      inches: inches, yards: round2(inches / 36), dies: findDies(104, finishedSize)
+    };
+  };
+
+  Q.renderHourglass = function (u) {
+    return '<p class="w3-center"><b>Unit ' + escapeHtml(u.unit) + ' - Hourglass - ' + u.quantity + ' @ ' + formatSize(u.finishedSize) + '&quot; Finished</b></p>' +
+      '<p><b>' + escapeHtml(u.backgroundFabric) + ' Fabric:</b> ' + u.inches + ' inches or ' + u.yards + ' yards.</p>' +
+      '<ol><li>Cut ' + u.strips + ' ' + plural(u.strips, "strip", "strips") + ' @ ' + formatSize(u.cutSize) + '&quot; x WOF.</li><li>Sub cut ' + u.numSquares + ' squares to sew using squares, <b><i>OR</i></b></li><li>Cut each square in half twice diagonally for ' + u.numPatches + ' patches for sewing patches.</li></ol>' +
+      '<p><b>' + escapeHtml(u.accentFabric) + ' Fabric:</b> Same as ' + escapeHtml(u.backgroundFabric) + ' Fabric.</p>' +
+      '<p><b>Rotary Cutting Tools</b><br><a href="' + ROTARY_RULER_URL + '" target="_blank" rel="noopener noreferrer">Creative Grids Stripology Ruler</a></p>' +
+      '<p><b>AccuQuilt Dies</b></p>' +
+      (u.dies.length ? '<p>Click on your die below and enter ' + u.quantity + ' in Number of QST.</p>' : '') +
+      renderDies(u.dies, "No dies found.");
   };
 
   Q.squareOnPoint = function (options) {
@@ -237,11 +348,15 @@
     const hstCalc = s[1] + 0.125;
     const hstStrips = Math.ceil((hstSquares * hstCalc) / 42);
     const hstInches = Math.ceil(hstStrips * hstCalc);
-    return { type: "squareOnPoint", valid: true, unit: text(options.unit, ""), quantity: quantity, finishedSize: width,
-      hstFabric: text(options.hstFabric, "Background"), squareFabric: text(options.squareFabric, "Medium"),
+    return {
+      type: "squareOnPoint", valid: true, unit: text(options.unit, ""),
+      quantity: quantity, finishedSize: width,
+      hstFabric: text(options.hstFabric, "Background"),
+      squareFabric: text(options.squareFabric, "Medium"),
       squareCut: s[0], hstCut: s[1], accuSize: s[2], papers: !!s[3], pattern: !!s[4],
       square: { strips: squareStrips, inches: squareInches, yards: round2(squareInches / 36), dies: s[2] ? findDies(110, s[2]) : [] },
-      hst: { size: hstSize, squares: hstSquares, patches: hstPatches, strips: hstStrips, inches: hstInches, yards: round2(hstInches / 36), dies: findDies(103, hstSize) } };
+      hst: { size: hstSize, squares: hstSquares, patches: hstPatches, strips: hstStrips, inches: hstInches, yards: round2(hstInches / 36), dies: findDies(103, hstSize) }
+    };
   };
 
   Q.renderSquareOnPoint = function (u) {
@@ -257,14 +372,20 @@
       '<p class="w3-center">*****</p><p><b>Square ' + escapeHtml(u.squareFabric) + ' Fabric:</b> ' + u.square.inches + ' inches or ' + u.square.yards + ' yards.</p><p><b>Rulers</b> - Follow ruler instructions and cut ' + u.quantity + ' squares.</p>' +
       '<p class="w3-center">*****</p><p><b>HST ' + escapeHtml(u.hstFabric) + ' Fabric:</b> ' + u.hst.inches + ' inches or ' + u.hst.yards + ' yards.</p><ol><li>Cut ' + u.hst.strips + ' strips @ ' + formatSize(u.hstCut) + '&quot; x WOF.</li><li>Sub cut ' + u.hst.squares + ' squares.</li><li>Cut each square diagonally for ' + u.hst.patches + ' HST patches.</li></ol>' +
       papers + '<p class="w3-center">*****</p><p><b>Rotary Cutting Tools</b></p><p><a href="https://shrsl.com/4x76u" target="_blank" rel="noopener noreferrer">Square Squared Rulers</a><br><a href="https://www.michaels.com/product/omnigrip-by-omnigrid-on-point-quilters-ruler-D501564S" target="_blank" rel="noopener noreferrer">Omnigrip On Point Ruler</a></p>' +
-      '<p><b>AccuQuilt Dies - Square</b></p>' + renderDies(u.square.dies) + '<p><b>AccuQuilt Dies - HST</b></p>' + renderDies(u.hst.dies);
+      '<p><b>AccuQuilt Dies - Square</b></p>' + renderDies(u.square.dies) +
+      '<p><b>AccuQuilt Dies - HST</b></p>' + renderDies(u.hst.dies);
   };
 
   Q.calculateAndRender = function (kind, options) {
     const map = {
-      square: [Q.square, Q.renderSquare], rectangle: [Q.rectangle, Q.renderRectangle],
-      halfSquareTriangle: [Q.halfSquareTriangle, Q.renderHalfSquareTriangle], hstPatches: [Q.hstPatches, Q.renderHstPatches],
-      halfRectangleTriangle: [Q.halfRectangleTriangle, Q.renderHalfRectangleTriangle], flyingGeese: [Q.flyingGeese, Q.renderFlyingGeese],
+      square: [Q.square, Q.renderSquare],
+      rectangle: [Q.rectangle, Q.renderRectangle],
+      halfSquareTriangle: [Q.halfSquareTriangle, Q.renderHalfSquareTriangle],
+      hstPatches: [Q.hstPatches, Q.renderHstPatches],
+      halfRectangleTriangle: [Q.halfRectangleTriangle, Q.renderHalfRectangleTriangle],
+      flyingGeese: [Q.flyingGeese, Q.renderFlyingGeese],
+      triangleInSquare: [Q.triangleInSquare, Q.renderTriangleInSquare],
+      hourglass: [Q.hourglass, Q.renderHourglass],
       squareOnPoint: [Q.squareOnPoint, Q.renderSquareOnPoint]
     };
     if (!map[kind]) throw new Error("Unknown QuiltNotes unit type: " + kind);
@@ -272,14 +393,19 @@
     return { data: data, html: map[kind][1](data) };
   };
 
-  Q.helpers = { fabric: fabric, findDies: findDies, renderDies: renderDies, round2: round2, formatSize: formatSize, escapeHtml: escapeHtml };
+  Q.helpers = {
+    fabric: fabric, findDies: findDies, renderDies: renderDies,
+    round2: round2, formatSize: formatSize, escapeHtml: escapeHtml
+  };
 
-  /* Friendly aliases matching familiar QuiltNotes/PHP naming. */
   Q.squareNew = Q.square;
   Q.rectangleNew = Q.rectangle;
   Q.halfSquareTriangleNew = Q.halfSquareTriangle;
   Q.hstPatchesNew = Q.hstPatches;
   Q.halfRectangleTriangleNew = Q.halfRectangleTriangle;
   Q.flyingGeeseNew = Q.flyingGeese;
+  Q.triangleInSquareNew = Q.triangleInSquare;
+  Q.qstHourglassNew = Q.hourglass;
   Q.squareOnPointOmni = Q.squareOnPoint;
+
 })(window);
