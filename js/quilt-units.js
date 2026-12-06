@@ -1,4 +1,4 @@
-/* QuiltNotes shared unit calculators and renderers v=3 */
+/* QuiltNotes shared unit calculators and renderers v=4 */
 (function (global) {
   "use strict";
 
@@ -476,7 +476,78 @@ Q.renderFourPatch = function (u) {
   );
 };
 
+Q.qstThreeFabric = function (options) {
+  options = options || {};
 
+  const quantity = n(options.quantity, "quantity");
+  const numBlocks = n(options.numBlocks, "numBlocks");
+  const finishedSize = n(options.finishedSize, "finishedSize");
+  const cutSize = finishedSize + 1.25;
+  const calcSize = finishedSize + 1.5;
+
+  const fabric12Squares = Math.ceil(numBlocks);
+  const fabric12Strips = Math.ceil((fabric12Squares * calcSize) / 40);
+  const fabric12Inches = Math.ceil(fabric12Strips * calcSize);
+
+  const fabric3Squares = Math.ceil(numBlocks * 2);
+  const fabric3Strips = Math.ceil((fabric3Squares * calcSize) / 40);
+  const fabric3Inches = Math.ceil(fabric3Strips * calcSize);
+
+  return {
+    type: "qstThreeFabric",
+    quantity: quantity,
+    numBlocks: numBlocks,
+    finishedSize: finishedSize,
+    unit: text(options.unit, ""),
+    fabric1Name: text(options.fabric1, "Fabric 1"),
+    fabric2Name: text(options.fabric2, "Fabric 2"),
+    fabric3Name: text(options.fabric3, "Fabric 3"),
+    cutSize: cutSize,
+    fabric12: {
+      squares: fabric12Squares,
+      patches: numBlocks * 4,
+      strips: fabric12Strips,
+      inches: fabric12Inches,
+      yards: round2(fabric12Inches / 36)
+    },
+    fabric3: {
+      squares: fabric3Squares,
+      patches: numBlocks * 8,
+      strips: fabric3Strips,
+      inches: fabric3Inches,
+      yards: round2(fabric3Inches / 36)
+    },
+    dies: findDies(104, finishedSize)
+  };
+};
+
+Q.renderQstThreeFabric = function (u) {
+  return '<p class="w3-center"><b>Unit ' + escapeHtml(u.unit) +
+    ' - Three-Fabric Hourglass - ' + u.quantity + ' @ ' +
+    formatSize(u.finishedSize) + '&quot; Finished</b></p>' +
+    '<p class="w3-center">Watch this video to learn how to piece the three-fabric hourglass unit for rotary cutting or AccuQuilt.<br>' +
+    '<a href="https://youtu.be/S10CQ5gW8dU" target="_blank" rel="noopener noreferrer"><mark>QST TUTORIALS</mark></a></p>' +
+    '<p><b>For Each ' + escapeHtml(u.fabric1Name) + ' and ' + escapeHtml(u.fabric2Name) + ':</b> ' +
+    u.fabric12.inches + ' inches or ' + u.fabric12.yards + ' yards.</p>' +
+    '<ol><li>Cut ' + u.fabric12.strips + ' ' + plural(u.fabric12.strips, "strip", "strips") +
+    ' @ ' + formatSize(u.cutSize) + '&quot; x WOF.</li>' +
+    '<li>Sub cut ' + u.fabric12.squares + ' ' + plural(u.fabric12.squares, "square", "squares") +
+    ' to sew using squares, <b><i>OR</i></b></li>' +
+    '<li>Cut each square in half twice diagonally for ' + u.fabric12.patches + ' patches.</li></ol>' +
+    '<p><b>' + escapeHtml(u.fabric3Name) + ':</b> ' + u.fabric3.inches +
+    ' inches or ' + u.fabric3.yards + ' yards.</p>' +
+    '<ol><li>Cut ' + u.fabric3.strips + ' ' + plural(u.fabric3.strips, "strip", "strips") +
+    ' @ ' + formatSize(u.cutSize) + '&quot; x WOF.</li>' +
+    '<li>Sub cut ' + u.fabric3.squares + ' ' + plural(u.fabric3.squares, "square", "squares") +
+    ' to sew using squares, <b><i>OR</i></b></li>' +
+    '<li>Cut each square in half twice diagonally for ' + u.fabric3.patches + ' patches.</li></ol>' +
+    '<p><b>Rotary Cutting Tools</b><br><a href="' + ROTARY_RULER_URL +
+    '" target="_blank" rel="noopener noreferrer">Creative Grids Stripology Ruler</a></p>' +
+    '<p><b>AccuQuilt Dies</b></p>' + renderDies(u.dies, "No dies found.");
+};
+
+
+  
   Q.calculateAndRender = function (kind, options) {
     const map = {
       square: [Q.square, Q.renderSquare],
@@ -487,6 +558,7 @@ Q.renderFourPatch = function (u) {
       flyingGeese: [Q.flyingGeese, Q.renderFlyingGeese],
       triangleInSquare: [Q.triangleInSquare, Q.renderTriangleInSquare],
       hourglass: [Q.hourglass, Q.renderHourglass],
+      qstThreeFabric: [Q.qstThreeFabric, Q.renderQstThreeFabric],
       squareOnPoint: [Q.squareOnPoint, Q.renderSquareOnPoint]
     };
     if (!map[kind]) throw new Error("Unknown QuiltNotes unit type: " + kind);
@@ -508,5 +580,6 @@ Q.renderFourPatch = function (u) {
   Q.triangleInSquareNew = Q.triangleInSquare;
   Q.qstHourglassNew = Q.hourglass;
   Q.squareOnPointOmni = Q.squareOnPoint;
+  Q.qstThreeFabricNew = Q.qstThreeFabric;
 
 })(window);
