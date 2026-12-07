@@ -199,7 +199,7 @@ BLOCKS["3x3"].push(
     galleryName: "Jelly Roll Sizzle",
     image: "30032-Block.JPG",
     imageAlt: "Jelly Roll Sizzle Free Quilt Block Pattern",
-    description: "<p class=\"w3-center\">To use 2-1/2\" strips, choose 12\" block size</p>",
+    description: "",
     diagram: "30032-Block.JPG",
     diagramAlt: "Jelly Roll Sizzle Free Quilt Block Pattern Cutting and Piecing Diagram",
     piecing: null,
