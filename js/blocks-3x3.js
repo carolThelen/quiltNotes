@@ -136,7 +136,7 @@ BLOCKS["3x3"].push(
     galleryName: "Grunge",
     image: "30024-Block.JPG",
     imageAlt: "Grunge Quilt Block",
-    description: "<p>To use 2-1/2\" strips, choose the 6" finished block size.</p>",
+    description: "<p>To use 2-1/2\" strips, choose the 6\" finished block size.</p>",
     diagram: "30024Diagram.JPG",
     diagramAlt: "Grunge Quilt Block Cutting and Piecing Diagram",
     piecing: null,
