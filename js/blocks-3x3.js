@@ -157,7 +157,7 @@ BLOCKS["3x3"].push(
     galleryName: "Streamers",
     image: "30025-Block.JPG",
     imageAlt: "Streamers Quilt Block",
-    description: "",
+    description: "<p class=\"w3-center\">This pattern is a free download called <b><i>Streamers</i></b> by Christa Watson.<br> Download her free pattern at <a href=\'https://christaquilts.com/streamers/\' target=\'_blank\'><mark>ChristaQuilts.com</mark></a></p>",
     diagram: "30025-Diagram.JPG",
     diagramAlt: "Streamers Quilt Block Cutting and Piecing Diagram",
     piecing: null,
