@@ -985,12 +985,22 @@ Q.renderSignatureUnit = function (u) {
       hourglass: [Q.hourglass, Q.renderHourglass],
       qstThreeFabric: [Q.qstThreeFabric, Q.renderQstThreeFabric],
       squareOnPoint: [Q.squareOnPoint, Q.renderSquareOnPoint],
-      signatureUnit: [Q.signatureUnit, Q.renderSignatureUnit]
+      signatureUnit: [Q.signatureUnit, Q.renderSignatureUnit],
     };
-    if (!map[kind]) throw new Error("Unknown QuiltNotes unit type: " + kind);
-    const data = map[kind][0](options);
-    return { data: data, html: map[kind][1](data) };
+    if (!map[kind]) {
+    throw new Error(
+      "Unknown QuiltNotes unit type: " + kind
+    );
+  }
+
+  const data =
+    map[kind][0](options);
+
+  return {
+    data: data,
+    html: map[kind][1](data)
   };
+};
 
   Q.helpers = {
     fabric: fabric, findDies: findDies, renderDies: renderDies,
