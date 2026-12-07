@@ -984,8 +984,8 @@ Q.renderSignatureUnit = function (u) {
       triangleInSquare: [Q.triangleInSquare, Q.renderTriangleInSquare],
       hourglass: [Q.hourglass, Q.renderHourglass],
       qstThreeFabric: [Q.qstThreeFabric, Q.renderQstThreeFabric],
-      squareOnPoint: [Q.squareOnPoint, Q.renderSquareOnPoint]
-      signatureUnit: [Q.signatureUnit, Q.renderSignatureUnit],
+      squareOnPoint: [Q.squareOnPoint, Q.renderSquareOnPoint],
+      signatureUnit: [Q.signatureUnit, Q.renderSignatureUnit]
     };
     if (!map[kind]) throw new Error("Unknown QuiltNotes unit type: " + kind);
     const data = map[kind][0](options);
