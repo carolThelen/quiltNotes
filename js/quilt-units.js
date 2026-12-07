@@ -1,4 +1,4 @@
-/* QuiltNotes shared unit calculators and renderers v=4 */
+/* QuiltNotes shared unit calculators and renderers v=5 */
 (function (global) {
   "use strict";
 
@@ -546,7 +546,432 @@ Q.renderQstThreeFabric = function (u) {
     '<p><b>AccuQuilt Dies</b></p>' + renderDies(u.dies, "No dies found.");
 };
 
+Q.signatureUnit = function (options) {
 
+  options =
+    options || {};
+
+
+  const quantity =
+    n(
+      options.quantity,
+      "quantity"
+    );
+
+
+  const finishedSize =
+    n(
+      options.finishedSize,
+      "finishedSize"
+    );
+
+
+  /*
+   * Each Signature Unit is made from:
+   *
+   * 1 large square matching the
+   * finished unit size.
+   *
+   * 2 small squares that are half
+   * the finished unit size.
+   */
+
+  const smallFinishedSize =
+    finishedSize / 2;
+
+
+  const smallQuantity =
+    quantity * 2;
+
+
+  return {
+
+    type:
+      "signatureUnit",
+
+
+    quantity:
+      quantity,
+
+
+    finishedSize:
+      finishedSize,
+
+
+    smallFinishedSize:
+      smallFinishedSize,
+
+
+    unit:
+      text(
+        options.unit,
+        ""
+      ),
+
+
+    largeFabricName:
+      text(
+        options.largeFabric,
+        "Large Square (A)"
+      ),
+
+
+    smallFabricName:
+      text(
+        options.smallFabric,
+        "Small Square (B)"
+      ),
+
+
+    /*
+     * Large base square.
+     */
+
+    largeSquare: {
+
+      cutSize:
+        finishedSize + 0.5,
+
+
+      fabric:
+        fabric(
+          quantity,
+          finishedSize + 1,
+          finishedSize + 1
+        ),
+
+
+      dies:
+        findDies(
+          101,
+          finishedSize
+        )
+
+    },
+
+
+    /*
+     * Two small corner squares
+     * per Signature Unit.
+     */
+
+    smallSquare: {
+
+      quantity:
+        smallQuantity,
+
+
+      cutSize:
+        smallFinishedSize + 0.5,
+
+
+      fabric:
+        fabric(
+          smallQuantity,
+          smallFinishedSize + 1,
+          smallFinishedSize + 1
+        ),
+
+
+      dies:
+        findDies(
+          101,
+          smallFinishedSize
+        )
+
+    },
+
+
+    /*
+     * AccuQuilt alternatives.
+     */
+
+    signatureDies:
+      findDies(
+        116,
+        smallFinishedSize
+      ),
+
+
+    hstDies:
+      findDies(
+        103,
+        smallFinishedSize
+      )
+
+  };
+
+};
+
+
+Q.renderSignatureUnit = function (u) {
+
+  return (
+
+    '<p class="w3-center">' +
+
+      '<b>' +
+
+        'Unit ' +
+        escapeHtml(
+          u.unit
+        ) +
+
+        ' - Signature Unit - ' +
+        u.quantity +
+
+        ' @ ' +
+        formatSize(
+          u.finishedSize
+        ) +
+        '&quot; Finished' +
+
+      '</b>' +
+
+    '</p>' +
+
+
+    /*
+     * Large square.
+     */
+
+    '<p>' +
+
+      '<b>' +
+        escapeHtml(
+          u.largeFabricName
+        ) +
+        ':' +
+      '</b>' +
+
+      '<br>' +
+
+      u.largeSquare.fabric.inches +
+      ' inches or ' +
+      u.largeSquare.fabric.yards +
+      ' yards.' +
+
+    '</p>' +
+
+
+    '<ol>' +
+
+      '<li>' +
+
+        'Cut ' +
+        u.largeSquare.fabric.strips +
+        ' ' +
+
+        plural(
+          u.largeSquare.fabric.strips,
+          "strip",
+          "strips"
+        ) +
+
+        ' @ ' +
+        formatSize(
+          u.largeSquare.cutSize
+        ) +
+        '&quot; x WOF.' +
+
+      '</li>' +
+
+
+      '<li>' +
+
+        'Sub cut ' +
+        u.quantity +
+        ' ' +
+
+        plural(
+          u.quantity,
+          "square",
+          "squares"
+        ) +
+
+        '.' +
+
+      '</li>' +
+
+    '</ol>' +
+
+
+    /*
+     * Small squares.
+     */
+
+    '<p>' +
+
+      '<b>' +
+        escapeHtml(
+          u.smallFabricName
+        ) +
+        ':' +
+      '</b>' +
+
+      '<br>' +
+
+      u.smallSquare.fabric.inches +
+      ' inches or ' +
+      u.smallSquare.fabric.yards +
+      ' yards.' +
+
+    '</p>' +
+
+
+    '<ol>' +
+
+      '<li>' +
+
+        'Cut ' +
+        u.smallSquare.fabric.strips +
+        ' ' +
+
+        plural(
+          u.smallSquare.fabric.strips,
+          "strip",
+          "strips"
+        ) +
+
+        ' @ ' +
+        formatSize(
+          u.smallSquare.cutSize
+        ) +
+        '&quot; x WOF.' +
+
+      '</li>' +
+
+
+      '<li>' +
+
+        'Sub cut ' +
+        u.smallSquare.quantity +
+        ' squares.' +
+
+      '</li>' +
+
+    '</ol>' +
+
+
+    /*
+     * Cutting and piecing tools.
+     */
+
+    '<p class="w3-center">' +
+
+      '<b>Rotary Cutting Tools</b>' +
+
+    '</p>' +
+
+
+    '<p>' +
+
+      'Use the ' +
+
+      '<a href="' +
+        ROTARY_RULER_URL +
+        '" target="_blank" ' +
+        'rel="noopener noreferrer">' +
+
+        '<mark>' +
+          'Creative Grids Stripology Ruler' +
+        '</mark>' +
+
+      '</a>' +
+
+      ' to cut strips and squares ' +
+      'quickly and accurately.' +
+
+    '</p>' +
+
+
+    '<p>' +
+
+      'Use the Stitch and Flip Method ' +
+      'to piece the Signature Unit. ' +
+
+      '<a ' +
+        'href="https://youtu.be/NHHEFvtIb3I?si=5SSGSAcbAPijcxc4" ' +
+        'target="_blank" ' +
+        'rel="noopener noreferrer">' +
+
+        '<mark>Click Here</mark>' +
+
+      '</a>' +
+
+      ' to see a tutorial on this method.' +
+
+    '</p>' +
+
+
+    /*
+     * AccuQuilt Stitch-and-Flip dies.
+     */
+
+    '<p class="w3-center">' +
+
+      '<b>' +
+        'AccuQuilt Dies - Stitch and Flip' +
+      '</b>' +
+
+    '</p>' +
+
+
+    '<p>' +
+      '<b>Large Squares</b>' +
+    '</p>' +
+
+    renderDies(
+      u.largeSquare.dies,
+      "No large square dies found."
+    ) +
+
+
+    '<p>' +
+      '<b>Small Squares</b>' +
+    '</p>' +
+
+    renderDies(
+      u.smallSquare.dies,
+      "No small square dies found."
+    ) +
+
+
+    /*
+     * AccuQuilt Signature and HST dies.
+     */
+
+    '<p class="w3-center">' +
+
+      '<b>' +
+        'AccuQuilt Dies - Signature and HST' +
+      '</b>' +
+
+    '</p>' +
+
+
+    '<p>' +
+      '<b>Signature Patch</b>' +
+    '</p>' +
+
+    renderDies(
+      u.signatureDies,
+      "No signature dies found."
+    ) +
+
+
+    '<p>' +
+      '<b>Half Square Triangles</b>' +
+    '</p>' +
+
+    renderDies(
+      u.hstDies,
+      "No HST dies found."
+    )
+
+  );
+
+};
   
   Q.calculateAndRender = function (kind, options) {
     const map = {
@@ -560,6 +985,7 @@ Q.renderQstThreeFabric = function (u) {
       hourglass: [Q.hourglass, Q.renderHourglass],
       qstThreeFabric: [Q.qstThreeFabric, Q.renderQstThreeFabric],
       squareOnPoint: [Q.squareOnPoint, Q.renderSquareOnPoint]
+      signatureUnit: [Q.signatureUnit, Q.renderSignatureUnit],
     };
     if (!map[kind]) throw new Error("Unknown QuiltNotes unit type: " + kind);
     const data = map[kind][0](options);
@@ -581,5 +1007,6 @@ Q.renderQstThreeFabric = function (u) {
   Q.qstHourglassNew = Q.hourglass;
   Q.squareOnPointOmni = Q.squareOnPoint;
   Q.qstThreeFabricNew = Q.qstThreeFabric;
+  Q.signatureUnitNew = Q.signatureUnit;
 
 })(window);
