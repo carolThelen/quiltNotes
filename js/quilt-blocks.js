@@ -196,40 +196,101 @@
     );
   }
 
-  Q.renderBlockResources = function (block, options) {
-    options = options || {};
-    if (!block) return "";
+Q.renderBlockResources = function (
+  block,
+  options
+) {
+  options = options || {};
 
-    const links = [];
+  if (!block) {
+    return "";
+  }
 
-    if (hasValue(block.instructions)) {
-      links.push(renderResourceLink(
+  const links = [];
+
+  if (
+    hasValue(
+      block.instructions
+    )
+  ) {
+    links.push(
+      renderResourceLink(
         block.instructions,
-        options.instructionsLabel || "Download Instructions",
-        "Open instructions for " + getBlockName(block)
-      ));
-    }
+        options.instructionsLabel ||
+          "Download Instructions",
+        "Open instructions for " +
+          getBlockName(
+            block
+          )
+      )
+    );
+  }
 
-    if (hasValue(block.eq8)) {
-      links.push(renderResourceLink(
-        block.eq8,
-        options.eq8Label || "Download EQ8 File",
-        "Open EQ8 file for " + getBlockName(block)
-      ));
-    }
+  /*
+   * =====================================
+   * EQ8 DOWNLOAD
+   * =====================================
+   *
+   * Support the standard eq8 field plus
+   * several earlier field-name variations.
+   */
+  const eq8Url =
+    block.eq8 ||
+    block.EQ8 ||
+    block.eq8File ||
+    block.eq8Url ||
+    "";
 
-    if (hasValue(block.video)) {
-      links.push(renderResourceLink(
+  if (
+    hasValue(
+      eq8Url
+    )
+  ) {
+    links.push(
+      renderResourceLink(
+        eq8Url,
+        options.eq8Label ||
+          "Download EQ8 File",
+        "Open EQ8 file for " +
+          getBlockName(
+            block
+          )
+      )
+    );
+  }
+
+  if (
+    hasValue(
+      block.video
+    )
+  ) {
+    links.push(
+      renderResourceLink(
         block.video,
-        options.videoLabel || "Watch Video Tutorial",
-        block.videoAlt || ("Watch video tutorial for " + getBlockName(block))
-      ));
-    }
+        options.videoLabel ||
+          "Watch Video Tutorial",
+        block.videoAlt ||
+          (
+            "Watch video tutorial for " +
+            getBlockName(
+              block
+            )
+          )
+      )
+    );
+  }
 
-    return links.length
-      ? '<div class="w3-container block-resources">' + links.join("") + "</div>"
-      : "";
-  };
+  return links.length
+    ? (
+        '<div class="w3-container block-resources">' +
+        links.join(
+          ""
+        ) +
+        "</div>"
+      )
+    : "";
+};
+
 
   Q.renderBlockInformationHtml = function (block, blockNumber, options) {
     options = options || {};
