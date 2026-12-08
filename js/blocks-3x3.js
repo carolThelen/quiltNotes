@@ -450,7 +450,7 @@ BLOCKS["3x3"].push(
     galleryName: "Scrap Rails",
     image: "30131-block.JPG",
     imageAlt: "Scarp Rails Free Quilt Block Pattern With Cutting Guide and Piecing Diagram",
-    description: "<p>To use 2-1/2\\\" strips, choose 12\" block size</p>",
+    description: "<p class=\"w3-center\">To use 2-1/2\" strips, choose 12\" block size</p>",
     diagram: "30131-diagram.JPG",
     diagramAlt: "Scrap Rails Free Quilt Block Pattern Cutting and Piecing Diagram",
     piecing: null,
