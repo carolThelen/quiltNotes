@@ -651,7 +651,7 @@ BLOCKS["3x3"].push(
     description: "",
     diagram: "30219-diagram.JPG",
     diagramAlt: "Geese in the Square Free Quilt Block Cutting and Piecing Diagram",
-    piecing: "<p>Choose one dark and three medium fabrics for the Geese patch in the Flying Geese Units. The dark fabric will also be used for the dark center of the Square on Point Units.</p>\n<p>Yardage and cutting shown for the Flying Geese Units is for each of the 4 fabrics.</p>",
+    piecing: null,
     instructions: "https://drive.google.com/file/d/1YkGSCSybkrGePHbTeU7pMNEaRaxCDatm/view?usp=drive_link",
     eq8: "https://drive.google.com/file/d/1QR8RJk_jWgJ-Zx4tfyO9bBLhQgg_OeFJ/view?usp=sharing",
     video: "https://youtu.be/cQvHWUG8RYk",
