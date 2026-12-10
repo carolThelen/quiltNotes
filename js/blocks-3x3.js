@@ -983,7 +983,7 @@ BLOCKS["3x3"].push(
     diagramAlt: "Keypunch Free Quilt Block Cutting and Piecing Diagram",
     piecing: null,
     instructions: "https://drive.google.com/file/d/1B3JuU4uiFUlFQGEWHX3xFIta7dOBudg_/view?usp=sharing",
-    eq8: "https://drive.google.com/file/d/1B3JuU4uiFUlFQGEWHX3xFIta7dOBudg_/view?usp=sharing",
+    eq8: "https://drive.google.com/file/d/1UwrS1QX2SGgk6IrAK-IUM4hZ3Sr-_BbY/view?usp=sharing",
     video: "https://youtu.be/iM4R3TYoSdY?si=Cp1VxLc0R2B6rWyx",
     videoAlt: "Keypunch Free Quilt Block Pattern Video Tutorial",
     qImage: "30802-quilt.JPG",
