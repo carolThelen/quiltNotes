@@ -1259,7 +1259,7 @@ BLOCKS["3x3"].push(
   },
   {
     number: 66010,
-    url: "https://quilt-notes.blogspot.com/p/66010-blockheads-what-a-lark!.html",
+    url: "https://quilt-notes.blogspot.com/p/66010-blockheads-what-a-lark.html",
     blkName: "Moda Blockheads What a Lark!",
     galleryName: "Moda Blockheads What a Lark!",
     image: "66010-block.JPG",
