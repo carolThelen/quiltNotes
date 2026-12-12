@@ -77,7 +77,7 @@ BLOCKS["4x4"].push(
     image: "30012-Chandelier-Quilt-Block.JPG",
     imageAlt: "Chandelier free block pattern and cutting guide",
     description: null,
-    diagram: "30012-Diagram.JPG",
+    diagram: "30012-Chandelier-Diagram.JPG",
     diagramAlt: "Chandelier Free Quilt Block Pattern Cutting and Piecing Diagram",
     piecing: null,
     instructions: null,
