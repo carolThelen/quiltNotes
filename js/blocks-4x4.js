@@ -1239,7 +1239,7 @@ BLOCKS["4x4"].push(
     number: 30092,
     url: "https://quilt-notes.blogspot.com/p/30092-spinner-2.html",
     blkName: "Spinner 2",
-    galleryName: "Spinner 3",
+    galleryName: "Spinner 2",
     image: "30092-Block.JPG",
     imageAlt: "Spinner free block pattern and cutting guide",
     description: null,
