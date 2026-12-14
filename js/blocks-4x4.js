@@ -1177,7 +1177,7 @@ BLOCKS["4x4"].push(
     image: "30089-Block.JPG",
     imageAlt: "School Girls Puzzle Number 1 free block pattern and cutting guide",
     description: null,
-    diagram: "30089-Diagram.png",
+    diagram: "30089-Diagram.JPG",
     diagramAlt: "School Girls Puzzle Number 1 block cutting and piecing diagram",
     piecing: null,
     instructions: null,
