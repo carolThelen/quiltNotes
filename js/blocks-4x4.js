@@ -2205,7 +2205,7 @@ BLOCKS["4x4"].push(
   },
   {
     number: 30417,
-    url: "https://quilt-notes.blogspot.com/p/30417-squsre-in-star.html",
+    url: "https://quilt-notes.blogspot.com/p/30417-square-in-star.html",
     blkName: "Square in Star",
     galleryName: "Square in Star",
     image: "30417-block.JPG",
