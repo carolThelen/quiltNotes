@@ -2249,7 +2249,7 @@ BLOCKS["4x4"].push(
   },
   {
     number: 30423,
-    url: "https://quilt-notes.blogspot.com/p/30423-susannah-variation 1.html",
+    url: "https://quilt-notes.blogspot.com/p/30423-susannah-variation-1.html",
     blkName: "Susannah Variation 1",
     galleryName: "Susannah Variation 2",
     image: "30423-block.JPG",
