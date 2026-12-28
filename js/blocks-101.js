@@ -6,7 +6,7 @@ BLOCKS[101].push(
   {
     number: 109,
     url: "https://quilt-notes.blogspot.com/p/109-square-rectangle.html",
-    blkName: "Square and Rectangle Quilt Block or Piecing Unit Fabric Calculator",
+    blkName: "Square and Rectangle",
     galleryName: "Squares and Rectangles",
     image: "108-SquareRectanglePatch.jpg",
     imageAlt: "Square and Rectangle Fabric Calculator",
@@ -28,7 +28,7 @@ BLOCKS[101].push(
   {
     number: 110,
     url: "https://quilt-notes.blogspot.com/p/110-hst.html",
-    blkName: "Half Square Triangle Quilt Block or Piecing Unit Fabric Calculator",
+    blkName: "Half Square Triangle",
     galleryName: "Half Square Triangle",
     image: "101-HST.jpg",
     imageAlt: "Half Square Triangle Fabric Calculator",
@@ -50,7 +50,7 @@ BLOCKS[101].push(
   {
     number: 111,
     url: "https://quilt-notes.blogspot.com/p/111-qst.html",
-    blkName: "Quarter Square Triangle Quilt Block or Piecing Unit Fabric Calculator",
+    blkName: "Quarter Square Triangle",
     galleryName: "Quarter Square Triangle",
     image: "108-Quarter-Square-Triangle.jpg",
     imageAlt: "Quarter Square Triangle Fabric Calculator",
@@ -72,7 +72,7 @@ BLOCKS[101].push(
   {
     number: 113,
     url: "https://quilt-notes.blogspot.com/p/113-60-degree-triangle.html",
-    blkName: "60 Degree Triangle Quilt Block Fabric Calculator",
+    blkName: "60 Degree Triangle",
     galleryName: "60 Degree Triangle",
     image: "108-equilaterial-triangle.jpg",
     imageAlt: "60 Degree Triangle Fabric Calculator",
@@ -94,7 +94,7 @@ BLOCKS[101].push(
   {
     number: 114,
     url: "https://quilt-notes.blogspot.com/p/114-tis.html",
-    blkName: "Triangle In Square Quilt Block or Piecing Unit Fabric Calculator",
+    blkName: "Triangle In Square",
     galleryName: "Triangle in Square",
     image: "101-TIS.jpg",
     imageAlt: "Triangle In Square Fabric Calculator",
@@ -116,7 +116,7 @@ BLOCKS[101].push(
   {
     number: 115,
     url: "https://quilt-notes.blogspot.com/p/115-hrt.html",
-    blkName: "Half Rectangle Triangle Quilt Block Fabric Calculator",
+    blkName: "Half Rectangle Triangle",
     galleryName: "Half Rectangle Triangle",
     image: "115-HRT.JPG",
     imageAlt: "Half Rectangle Triangle Fabric Calculator",
@@ -138,7 +138,7 @@ BLOCKS[101].push(
   {
     number: 116,
     url: "https://quilt-notes.blogspot.com/p/116-sop.html",
-    blkName: "Square on Point Quilt Block or Piecing Unit Fabric Calculator",
+    blkName: "Square on Point",
     galleryName: "Square on Point",
     image: "116-SOP-Image.png",
     imageAlt: "Square On Point Fabric Calculator",
@@ -160,7 +160,7 @@ BLOCKS[101].push(
   {
     number: 117,
     url: "https://quilt-notes.blogspot.com/p/117-rail-fence.html",
-    blkName: "Rail Fence Quilt Block or Piecing Unit Fabric Calculator",
+    blkName: "Rail Fence",
     galleryName: "Rail Fence",
     image: "117-Rail-Fence.JPG",
     imageAlt: "Rail Fence Fabric Calculator",
@@ -182,7 +182,7 @@ BLOCKS[101].push(
   {
     number: 118,
     url: "https://quilt-notes.blogspot.com/p/118-flying-geese.html",
-    blkName: "Flying Geese Quilt Block or Piecing Unit Fabric Calculator",
+    blkName: "Flying Geese",
     galleryName: "Flying Geese",
     image: "108-Flying-Geese.jpg",
     imageAlt: "Flying Geese Fabric Calculator",
@@ -204,7 +204,7 @@ BLOCKS[101].push(
   {
     number: 119,
     url: "https://quilt-notes.blogspot.com/p/119-cats-cradle.html",
-    blkName: "Cat's Cradle Quilt Block or Piecing Unit Fabric Calculator",
+    blkName: "Cat's Cradle",
     galleryName: "Cat's Cradle",
     image: "119-Cats-Cradle.JPG",
     imageAlt: "Cat's Cradle Fabric Calculator",
@@ -226,7 +226,7 @@ BLOCKS[101].push(
   {
     number: 120,
     url: "https://quilt-notes.blogspot.com/p/120-nine-patch.html",
-    blkName: "Nine Patch Quilt Block or Piecing Unit Fabric Calculator",
+    blkName: "Nine Patch",
     galleryName: "Nine Patch",
     image: "9-Patch-Unit.jpg",
     imageAlt: "Nine Patch Fabric Calculator",
@@ -248,7 +248,7 @@ BLOCKS[101].push(
   {
     number: 121,
     url: "https://quilt-notes.blogspot.com/p/120-cats-cradle-variation.html",
-    blkName: "Cat's Cradle Variation Quilt Block or Piecing Unit Fabric Calculator",
+    blkName: "Cat's Cradle Variation",
     galleryName: "Cat's Cradle Variation",
     image: "120-Cats-Cradle-Variation.JPG",
     imageAlt: "Cat's Cradle Variation Fabric Calculator",
@@ -270,7 +270,7 @@ BLOCKS[101].push(
   {
     number: 122,
     url: "https://quilt-notes.blogspot.com/p/122-chain.html",
-    blkName: "Chain Quilt Block or Piecing Unit Fabric Calculator",
+    blkName: "Chain",
     galleryName: "Chain",
     image: "122-Chain-image.png",
     imageAlt: "Chain Quilt Block Fabric Calculator",
@@ -292,7 +292,7 @@ BLOCKS[101].push(
   {
     number: 123,
     url: "https://quilt-notes.blogspot.com/p/123-y-unit.html",
-    blkName: "Y-Unit Quilt Block or Piecing Unit Fabric Calculator",
+    blkName: "Y-Unit",
     galleryName: "Y-Unit",
     image: "123-y-Unit-image.png",
     imageAlt: "Y Unit Quilt Block Fabric Calculator",
@@ -314,7 +314,7 @@ BLOCKS[101].push(
   {
     number: 124,
     url: "https://quilt-notes.blogspot.com/p/124-snowball.html",
-    blkName: "Snowball Quilt block or Piecing Unit Fabric Calculator",
+    blkName: "Snowball",
     galleryName: "Snowball",
     image: "124-Snowball.JPG",
     imageAlt: "Snowball Quilt Block Fabric Calculator",
@@ -336,7 +336,7 @@ BLOCKS[101].push(
   {
     number: 125,
     url: "https://quilt-notes.blogspot.com/p/125-corner-frame.html",
-    blkName: "Corner Frame Quilt block or Piecing Unit Fabric Calculator",
+    blkName: "Corner Frame",
     galleryName: "Corner Frame",
     image: "125-Corner-Frame.JPG",
     imageAlt: "Corner Frame Quilt Block Fabric Calculator",
@@ -358,7 +358,7 @@ BLOCKS[101].push(
   {
     number: 126,
     url: "https://quilt-notes.blogspot.com/p/126-corner-points.html",
-    blkName: "Corner Points Quilt block or Piecing Unit Fabric Calculator",
+    blkName: "Corner Points",
     galleryName: "Corner Points",
     image: "126-corner-points-image.png",
     imageAlt: "Corner Points Quilt Block Fabric Calculator",
@@ -380,7 +380,7 @@ BLOCKS[101].push(
   {
     number: 127,
     url: "https://quilt-notes.blogspot.com/p/127-jos-unit.html",
-    blkName: "Jo's Unit Quilt Block or Piecing Unit Fabric Calculator",
+    blkName: "Jo's Unit",
     galleryName: "Jo's Unit",
     image: "127-Jos-Unit.JPG",
     imageAlt: "Jo's Unit Quilt Block Fabric Calculator",
@@ -402,7 +402,7 @@ BLOCKS[101].push(
   {
     number: 128,
     url: "https://quilt-notes.blogspot.com/p/128-signature.html",
-    blkName: "Signature Quilt block or Piecing Unit Fabric Calculator",
+    blkName: "Signature",
     galleryName: "Signature",
     image: "Signature-Unit.jpg",
     imageAlt: "Signature Quilt Block Fabric Calculator",
@@ -424,7 +424,7 @@ BLOCKS[101].push(
   {
     number: 131,
     url: "https://quilt-notes.blogspot.com/p/131-chisel.html",
-    blkName: "Chisel Quilt Block or Piecing Unit Fabric Calculator",
+    blkName: "Chisel",
     galleryName: "Chisel",
     image: "Chisel-pair.png",
     imageAlt: "Chisel Unit Quilt Block Fabric Calculator",
@@ -446,7 +446,7 @@ BLOCKS[101].push(
   {
     number: 133,
     url: "https://quilt-notes.blogspot.com/p/133-drunkards-path.html",
-    blkName: "Drunkards Path Quilt Block or Piecing Unit Fabric Calculator",
+    blkName: "Drunkards Path",
     galleryName: "Drunkards Path",
     image: "133-drunk-unit-block.jpg",
     imageAlt: "Drunkard's Path Quilt Block Fabric Calculator",
@@ -468,7 +468,7 @@ BLOCKS[101].push(
   {
     number: 134,
     url: "https://quilt-notes.blogspot.com/p/134-nine-patch-exploded.html",
-    blkName: "Exploded Nine Patch Quilt Block or Piecing Unit Fabric Calculator",
+    blkName: "Exploded Nine Patch",
     galleryName: "Exploded Nine Patch",
     image: "134-block.JPG",
     imageAlt: "Exploded Nine Patch Quilt Block Fabric Calculator",
@@ -490,7 +490,7 @@ BLOCKS[101].push(
   {
     number: 30003,
     url: "https://quilt-notes.blogspot.com/p/30003-economy.html",
-    blkName: "Economy Quilt Block or Piecing Unit Fabric Calculator",
+    blkName: "Economy",
     galleryName: "Economy",
     image: "30003-Economy-Quilt-Block.jpg",
     imageAlt: "Economy Quilt Block Fabric Calculator",
@@ -512,7 +512,7 @@ BLOCKS[101].push(
   {
     number: 30016,
     url: "https://quilt-notes.blogspot.com/p/30016-pinwheel.html",
-    blkName: "Pinwheel Quilt Block or Piecing Unit Fabric Calculator",
+    blkName: "Pinwheel",
     galleryName: "Pinwheel",
     image: "30016-Block.jpg",
     imageAlt: "Pinwheel Free Quilt Block and Fabric Calculator",
@@ -534,7 +534,7 @@ BLOCKS[101].push(
   {
     number: 30060,
     url: "https://quilt-notes.blogspot.com/p/30060-four-patch.html",
-    blkName: "Four Patch Quilt Block or Piecing Unit Fabric Calculator",
+    blkName: "Four Patch",
     galleryName: "Four Patch",
     image: "30060-Block.JPG",
     imageAlt: "Four Patch Free Quilt Block Fabric Calculator",
