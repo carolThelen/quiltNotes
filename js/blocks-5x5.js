@@ -587,7 +587,7 @@ BLOCKS["5x5"].push(
     diagramAlt: "Pinwheel Square Free Quilt Block Cutting and Piecing Diagram",
     piecing: null,
     instructions: "https://drive.google.com/file/d/12en-UHm8hEgOza_vJvuYHY5Jqjy02kKo/view?usp=sharing",
-    eq8: null,
+    eq8: "https://drive.google.com/file/d/1CJsvxxePJnPXL3ab_qjDH28Rkr8bdNPu/view?usp=sharing",
     video: "https://youtu.be/DPhqdBOo_cU?si=FsuChTMTSq_REYpr",
     videoAlt: "Video tutorial for the  Pinwheel Square free quilt block pattern",
     qImage: "30701-quilt.JPG",
