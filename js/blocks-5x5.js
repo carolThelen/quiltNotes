@@ -653,7 +653,7 @@ BLOCKS["5x5"].push(
     diagramAlt: "Monkeying Around Quilt Block Cutting and Piecing Diagram",
     piecing: null,
     instructions: "https://drive.google.com/file/d/1GnQ7tsj3VyINSlMKVsUnQMFxiIDTHJWY/view?usp=sharing",
-    eq8: null,
+    eq8: "https://drive.google.com/file/d/117SNYiw_gcrsakaS5gV-Uwifjgu2-Rlf/view?usp=sharing",
     video: "https://youtu.be/3xf5J0XgOzY?si=XyL2_bXEJXdBq45m",
     videoAlt: "Video tutorial for the  Monkeying Around\n free quilt block pattern",
     qImage: "41012-quilt.JPG",
