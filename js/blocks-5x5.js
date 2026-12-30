@@ -675,7 +675,7 @@ BLOCKS["5x5"].push(
     diagramAlt: "Jelly Roll Ripples Free Quilt Block cutting and piecing diagram",
     piecing: null,
     instructions: "https://drive.google.com/file/d/1i7oLlqUi4ujIo35nromvZ2-3xdcVOmmk/view?usp=sharing",
-    eq8: null,
+    eq8: "https://drive.google.com/file/d/1gtUhXDQdm5iBDPKyWSMiuFzWaRW-mhwP/view?usp=sharing",
     video: "https://youtu.be/dEbUCk7r20c",
     videoAlt: null,
     qImage: "41222-quilt.JPG",
