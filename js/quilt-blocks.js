@@ -42,14 +42,24 @@
       : String(value);
   }
 
-  function buildImageUrl(value, imageBase) {
-    if (!hasValue(value)) return "";
-    const image = String(value).trim();
-    if (image.indexOf("https://") === 0 || image.indexOf("http://") === 0) {
-      return image;
-    }
-    return (imageBase || DEFAULT_IMAGE_BASE) + image.replace(/^\/+/, "");
+ function buildImageUrl(value, imageBase) {
+  if (!hasValue(value)) return "";
+
+  const image = String(value).trim();
+
+  // Already a complete URL
+  if (/^https?:\/\//i.test(image)) {
+    return image;
   }
+
+  // Images with an explicit directory
+  if (/^images\d*\//i.test(image)) {
+    return "https://cdn.jsdelivr.net/gh/CarolThelen/quiltNotes@main/" + image;
+  }
+
+  // Older lookup files containing filenames only
+  return (imageBase || DEFAULT_IMAGE_BASE) + image.replace(/^\/+/, "");
+}
 
   function getBlockName(block, fallback) {
     if (!block) return fallback || "Quilt Block";
