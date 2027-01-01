@@ -10,7 +10,7 @@ BLOCKS["6x6"].push(
     galleryName: "Chicago Geese",
     image: "images/41115-block.JPG",
     imageAlt: "Chicago Geese Free Quilt Block Pattern",
-    description: "<p>Great way to use your 2-1/2" strips.<br>If you prefer the paper piecing method, find the Chicago Geese 6" Finished foundation papers and calculator <a href="https://quilt-notes.blogspot.com/p/71115-chicago-geese.html" target="_blank">HERE</a>.</p>",
+    description: "<p>Great way to use your 2-1/2\" strips.<br>If you prefer the paper piecing method, find the Chicago Geese 6\" Finished foundation papers and calculator <a href=\"https://quilt-notes.blogspot.com/p/71115-chicago-geese.html\" target=\"_blank\">HERE</a>.</p>",
     diagram: "images/41115-diagram.JPG",
     diagramAlt: "Chicago Geese Free Quilt Block cutting and piecing diagram",
     piecing: null,
